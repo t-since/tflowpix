@@ -1,0 +1,6 @@
+.superpowers/
+node_modules/
+*.zip
+originals/
+docs/
+작업기록.md
