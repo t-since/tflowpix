@@ -28,6 +28,13 @@ if (fs.existsSync(worksFile)) {
 if (data) {
   const ids = new Set(data.platforms.map((p) => p.id));
   check('three platforms ogq/line/adobe', ['ogq', 'line', 'adobe'].every((i) => ids.has(i)));
+  for (const c of data.channels || []) {
+    check(`channel ${c.id}: youtube url`, /^https:\/\/www\.youtube\.com\/@/.test(c.url), c.url);
+    if (c.avatar) check(`channel ${c.id}: avatar exists`, fs.existsSync(path.join(SITE, c.avatar)), c.avatar);
+  }
+  check('two channels', (data.channels || []).length === 2);
+  for (const v of data.videos || []) check(`video ${v.id}: id looks right`, /^[\w-]{11}$/.test(v.id));
+  check('at least one video', (data.videos || []).length > 0);
   for (const w of data.works) {
     check(`${w.id}: known platform`, ids.has(w.platform), w.platform);
     for (const rel of [w.cover, ...w.previews]) {
@@ -59,7 +66,8 @@ if (process.argv.includes('--page') || fs.existsSync(indexFile)) {
   check('index.html exists', fs.existsSync(indexFile));
   if (fs.existsSync(indexFile)) {
     const html = fs.readFileSync(indexFile, 'utf8');
-    for (const id of ['work', 'shop', 'contact']) check(`section #${id}`, html.includes(`id="${id}"`));
+    for (const id of ['motion', 'work', 'shop', 'channels', 'contact']) check(`section #${id}`, html.includes(`id="${id}"`));
+    for (const f of ['img/brand/mark.svg', 'img/brand/icon.svg', 'img/brand/og.jpg']) check(`${f} exists`, fs.existsSync(path.join(SITE, f)));
     const iw = html.indexOf('src="works.js"'), ia = html.indexOf('src="app.js"');
     check('works.js loaded before app.js', iw > -1 && ia > iw);
     check('mailto contact', html.includes('mailto:tflowpix@gmail.com'));

@@ -28,4 +28,31 @@ window.TFLOW_WORKS = {
       url: '',
     },
   ],
+  // YouTube channels. lang: shown as a small tag ("EN" / "KR").
+  channels: [
+    {
+      id: 'tflowpix',
+      name: 'tflowpix',
+      handle: '@tflowpix',
+      lang: 'EN',
+      avatar: 'img/channels/tflowpix.jpg',
+      what: 'Long lo-fi loops for studying, working and winding down. Made for a global audience.',
+      url: 'https://www.youtube.com/@tflowpix',
+    },
+    {
+      id: 'senior-ai',
+      name: '시니어 AI 백과',
+      nameEn: 'Senior AI Guide',
+      handle: '@senior-ai-baekgwa',
+      lang: 'KR',
+      avatar: 'img/channels/senior-ai.jpg',
+      what: 'Short, friendly videos that explain AI tools to older adults in Korea, one small step at a time.',
+      url: 'https://www.youtube.com/@senior-ai-baekgwa',
+    },
+  ],
+  // Latest videos (newest first). id = the YouTube video id; thumbnails load from YouTube.
+  videos: [
+    { id: 'mdQMhZn2TvQ', title: 'Tokyo Midnight Cafe', note: '30 min lo-fi loop', channel: 'tflowpix' },
+    { id: 'SgQIY4IJn0w', title: 'Cozy Winter Cabin', note: '30 min lo-fi loop', channel: 'tflowpix' },
+  ],
 };

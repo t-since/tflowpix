@@ -16,25 +16,37 @@
     return url ? el('a', { href: url, target: '_blank', rel: 'noopener', text: label }) : null;
   }
 
-  function renderSheet(root) {
-    const spots = [
-      { x: '6%', y: '8%', r: '-8deg' }, { x: '52%', y: '4%', r: '7deg' },
-      { x: '28%', y: '32%', r: '-2deg' }, { x: '4%', y: '56%', r: '6deg' },
-      { x: '54%', y: '54%', r: '-6deg' },
-    ];
-    const pics = data.works.flatMap((w) => w.previews.slice(0, 3)).slice(0, spots.length);
-    pics.forEach((src, i) => {
-      const s = spots[i];
-      const img = el('img', { class: 'stk', src, alt: '' });
-      img.style.left = s.x; img.style.top = s.y;
-      img.style.setProperty('--r', s.r); img.style.setProperty('--d', `${i * 90}ms`);
-      root.append(img);
+  function renderVideos(root, d) {
+    for (const v of d.videos || []) {
+      const url = `https://youtu.be/${v.id}`;
+      root.append(el('a', { class: 'video', href: url, target: '_blank', rel: 'noopener' },
+        el('div', { class: 'thumb' },
+          el('img', { src: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, alt: `${v.title} — video thumbnail`, loading: 'lazy' }),
+          el('span', { class: 'play', 'aria-hidden': 'true' })),
+        el('h3', { text: v.title }),
+        el('p', { text: v.note })));
+    }
+  }
+
+  function renderChannels(root, d) {
+    (d.channels || []).forEach((c, i) => {
+      const avatar = el('div', { class: 'avatar' });
+      if (c.avatar) avatar.append(el('img', { src: c.avatar, alt: '' }));
+      else avatar.append(el('span', { text: c.name.slice(0, 1).toUpperCase() }));
+      const title = el('h3', { text: c.name });
+      const sub = c.nameEn ? el('span', { class: 'sub-name', text: `${c.nameEn} · ${c.handle}` })
+        : el('span', { class: 'sub-name', text: c.handle });
+      root.append(el('a', { class: i === 0 ? 'channel main' : 'channel', href: c.url, target: '_blank', rel: 'noopener', lang: c.lang === 'KR' ? 'ko' : 'en' },
+        el('span', { class: 'tag', text: c.lang === 'KR' ? 'IN KOREAN' : 'IN ENGLISH' }),
+        avatar,
+        el('div', {}, title, sub, el('p', { lang: 'en', text: c.what }), el('span', { class: 'go', lang: 'en', text: 'Watch on YouTube →' }))));
     });
   }
 
   function renderWork(root, d) {
     const kinds = [
       { kind: 'STICKER', title: 'Emoji stickers', lead: 'Sticker sets for chats and posts.' },
+      // STOCK stays listed so the Adobe Stock "coming soon" note shows until work is added.
       { kind: 'STOCK', title: 'Stock illustration', lead: 'Illustrations licensed for your own projects.' },
     ];
     for (const k of kinds) {
@@ -99,8 +111,9 @@
     if (e.key === 'ArrowRight') step(1);
   });
 
-  renderSheet($('#sheet'));
+  renderVideos($('#video-list'), data);
   renderWork($('#work-list'), data);
   renderShop($('#shop-list'), data);
+  renderChannels($('#channel-list'), data);
   $('#year').textContent = new Date().getFullYear();
 })();

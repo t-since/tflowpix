@@ -3,57 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>tflowpix — character & illustration design</title>
-  <meta name="description" content="tflowpix draws everyday life and the seasons of Korea with a white fluffy puppy. Emoji stickers and stock illustration.">
-  <meta property="og:title" content="tflowpix — character & illustration design">
-  <meta property="og:description" content="Everyday life and the seasons of Korea, drawn with a white fluffy puppy.">
-  <meta property="og:image" content="img/kfood-puppy/cover.png">
-  <link rel="icon" href="img/kfood-puppy/cover.png">
+  <title>tflowpix — visuals, motion &amp; AI studio</title>
+  <meta name="description" content="tflowpix is a one-person creative studio in Korea making lo-fi loop videos, character stickers and illustration, with AI in the workflow.">
+  <meta name="theme-color" content="#0F172A">
+  <meta property="og:title" content="tflowpix — visuals, motion &amp; AI studio">
+  <meta property="og:description" content="Flowing pixels, infinite creation. Loop videos, character stickers and illustration from Korea.">
+  <meta property="og:image" content="https://t-since.github.io/tflowpix/img/brand/og.jpg">
+  <link rel="icon" href="img/brand/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
-    <a class="logo" href="#">tflowpix</a>
+    <a class="brand" href="#" aria-label="tflowpix home">
+      <img src="img/brand/mark.svg" alt="" width="40" height="28">
+      <span>tflowpix</span>
+    </a>
     <nav>
-      <a href="#work">Work</a>
-      <a href="#shop">Shop</a>
+      <a href="#motion">Motion</a>
+      <a href="#work">Visuals</a>
+      <a href="#channels">Channels</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main>
     <section class="hero">
-      <div class="hero-text">
-        <h1>Character &amp; illustration design</h1>
-        <p>Everyday life and the seasons of Korea, drawn with a white fluffy puppy. I make emoji stickers and stock illustration.</p>
-        <div class="hero-actions">
-          <a class="btn" href="#work">See the work</a>
-          <a class="btn ghost" href="#contact">Work with me</a>
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Visuals <i>•</i> Motion <i>•</i> AI</p>
+          <h1>Flowing pixels, infinite creation.</h1>
+          <p class="hero-lead">tflowpix is a one-person creative studio in Korea. I make lo-fi loop videos, character stickers and illustration, with AI in the workflow.</p>
+          <div class="hero-actions">
+            <a class="btn glow" href="#motion">Watch the loops</a>
+            <a class="btn ghost" href="#work">See the visuals</a>
+          </div>
         </div>
       </div>
-      <div class="sheet" id="sheet" aria-hidden="true"></div>
+    </section>
+
+    <section id="motion" class="block">
+      <p class="kicker">Motion</p>
+      <h2>Lo-fi loops on YouTube</h2>
+      <p class="lead">Long, calm scenes with music for studying, working and winding down. New loops go up regularly.</p>
+      <div id="video-list" class="videos"></div>
+      <a class="btn" href="https://www.youtube.com/@tflowpix" target="_blank" rel="noopener">Visit the channel</a>
     </section>
 
     <section id="work" class="block">
-      <h2>Work</h2>
+      <p class="kicker">Visuals</p>
+      <h2>Characters &amp; illustration</h2>
+      <p class="lead">Everyday life and the seasons of Korea, drawn with a white fluffy puppy.</p>
       <div id="work-list"></div>
+
+      <div id="shop" class="sub">
+        <h3>Where to buy</h3>
+        <p class="lead">Each set is sold on its own platform. Store links appear here when a set is approved.</p>
+        <ul id="shop-list" class="shop"></ul>
+      </div>
     </section>
 
-    <section id="shop" class="block">
-      <h2>Shop</h2>
-      <p class="lead">Each set is sold on its own platform. Store links appear here when a set is approved.</p>
-      <ul id="shop-list" class="shop"></ul>
+    <section id="channels" class="block">
+      <p class="kicker">Channels</p>
+      <h2>Two channels, one studio</h2>
+      <div id="channel-list" class="channels"></div>
     </section>
 
     <section id="contact" class="block about">
-      <h2>About</h2>
-      <p>tflowpix is a Korea-based designer drawing a small white puppy through ordinary days: street snacks, rainy commutes, the first snow and New Year greetings.</p>
-      <p>Open to character design, custom sticker sets and illustration work.</p>
+      <p class="kicker">About</p>
+      <h2>Work with tflowpix</h2>
+      <p>tflowpix is run by one designer in Korea. The name says the idea: <strong>t</strong> for technology and transformation, <strong>flow</strong> for motion that keeps going, <strong>pix</strong> for the pixels that make every image.</p>
+      <p>Open to loop videos and visuals for your channel or shop, character and custom sticker design, and illustration work.</p>
       <a class="btn" href="mailto:tflowpix@gmail.com">Email tflowpix@gmail.com</a>
     </section>
   </main>
 
-  <footer class="foot">© <span id="year"></span> tflowpix</footer>
+  <footer class="foot">
+    <img src="img/brand/mark.svg" alt="" width="28" height="20">
+    <span>© <span id="year"></span> tflowpix · Flowing pixels, infinite creation</span>
+  </footer>
 
   <dialog id="viewer" aria-label="Sticker preview">
     <button class="close" type="button" aria-label="Close">×</button>
