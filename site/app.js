@@ -47,16 +47,29 @@
     const kinds = [
       { kind: 'STICKER', title: 'Emoji stickers', lead: 'Sticker sets for chats and posts.' },
       // STOCK stays listed so the Adobe Stock "coming soon" note shows until work is added.
-      { kind: 'STOCK', title: 'Stock illustration', lead: 'Illustrations licensed for your own projects.' },
+      { kind: 'STOCK', title: 'Stock images', lead: 'Calm interiors, soft textures and AI-assisted visuals, licensed for your own projects.' },
     ];
     for (const k of kinds) {
       const g = el('div', { class: 'group' }, el('h3', { text: k.title }), el('p', { class: 'lead', text: k.lead }));
       const works = d.works.filter((w) => w.kind === k.kind);
       if (!works.length) {
-        const names = d.platforms.filter((p) => p.kind === k.kind).map((p) => p.name).join(' and ');
-        const box = el('div', { class: 'empty' }, el('strong', { text: 'Coming soon. ' }),
-          document.createTextNode(`The first set is in review on ${names}.`));
-        g.append(box);
+        const plats = d.platforms.filter((p) => p.kind === k.kind);
+        const live = plats.filter((p) => p.url);
+        if (live.length) {
+          // Work is on sale but not previewed here yet: send people to the store.
+          const box = el('div', { class: 'empty live' }, el('strong', { text: 'Now on sale. ' }),
+            document.createTextNode('Browse the full portfolio on '));
+          live.forEach((p, i) => {
+            if (i) box.append(document.createTextNode(' and '));
+            box.append(storeLink(p.url, p.name));
+          });
+          box.append(document.createTextNode('.'));
+          g.append(box);
+        } else {
+          const box = el('div', { class: 'empty' }, el('strong', { text: 'Coming soon. ' }),
+            document.createTextNode(`The first set is in review on ${plats.map((p) => p.name).join(' and ')}.`));
+          g.append(box);
+        }
       }
       for (const w of works) {
         const p = platformOf(w.platform);
@@ -82,7 +95,7 @@
     for (const p of d.platforms) {
       const count = d.works.filter((w) => w.platform === p.id).length;
       const what = count ? `${count} sticker set${count > 1 ? 's' : ''}` :
-        p.kind === 'STOCK' ? 'Stock illustration' : 'Sticker sets';
+        p.kind === 'STOCK' ? 'Stock images' : 'Sticker sets';
       const right = storeLink(p.url, `Visit ${p.name}`) || el('span', { class: 'soon', text: 'Coming soon' });
       if (right.tagName === 'A') right.className = 'btn';
       root.append(el('li', {},

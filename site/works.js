@@ -4,7 +4,7 @@ window.TFLOW_WORKS = {
   platforms: [
     { id: 'ogq', name: 'OGQ Market', kind: 'STICKER', url: '' },
     { id: 'line', name: 'LINE Stickers', kind: 'STICKER', url: '' },
-    { id: 'adobe', name: 'Adobe Stock', kind: 'STOCK', url: '' },
+    { id: 'adobe', name: 'Adobe Stock', kind: 'STOCK', url: 'https://stock.adobe.com/contributor/213811547/tflowpix' },
   ],
   works: [
     {
