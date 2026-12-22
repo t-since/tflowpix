@@ -3,7 +3,7 @@
 window.TFLOW_WORKS = {
   platforms: [
     { id: 'ogq', name: 'OGQ Market', kind: 'STICKER', url: '' },
-    { id: 'line', name: 'LINE Stickers', kind: 'STICKER', url: '' },
+    { id: 'line', name: 'LINE Stickers', kind: 'STICKER', url: 'https://line.me/S/shop/sticker/author/6906245' },
     { id: 'adobe', name: 'Adobe Stock', kind: 'STOCK', url: 'https://stock.adobe.com/contributor/213811547/tflowpix' },
   ],
   works: [
@@ -52,6 +52,7 @@ window.TFLOW_WORKS = {
   ],
   // Latest videos (newest first). id = the YouTube video id; thumbnails load from YouTube.
   videos: [
+    { id: 'E4qLnbAZTF8', title: 'Rainy Hanok Study', note: '30 min lo-fi loop', channel: 'tflowpix' },
     { id: 'mdQMhZn2TvQ', title: 'Tokyo Midnight Cafe', note: '30 min lo-fi loop', channel: 'tflowpix' },
     { id: 'SgQIY4IJn0w', title: 'Cozy Winter Cabin', note: '30 min lo-fi loop', channel: 'tflowpix' },
   ],
