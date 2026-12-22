@@ -8,6 +8,16 @@ window.TFLOW_WORKS = {
   ],
   works: [
     {
+      id: 'line-daily-puppy',
+      title: 'K-Puppy Daily Life',
+      note: '8 stickers · a hanbok bow, iced coffee, tteokbokki, a big heart and cozy naps',
+      platform: 'line',
+      kind: 'STICKER',
+      cover: 'img/line-daily-puppy/cover.png',
+      previews: ['01', '02', '03', '04', '05', '06'].map((n) => `img/line-daily-puppy/${n}.png`),
+      url: 'https://line.me/S/sticker/38804529',
+    },
+    {
       id: 'kfood-puppy',
       title: 'K-Food Fluffy Puppy',
       note: '24 stickers · bungeoppang, tteokbokki, ramen and more',
