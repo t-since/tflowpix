@@ -62,6 +62,8 @@ window.TFLOW_WORKS = {
   ],
   // Latest videos (newest first). id = the YouTube video id; thumbnails load from YouTube.
   videos: [
+    { id: '9cywECuE_8g', title: 'Starlit Winter Camping', note: '35 min campfire lo-fi jazz', channel: 'tflowpix' },
+    { id: 'ha4PjjBI9P0', title: 'Paris Bookshop at Dusk', note: 'cozy bookshop lo-fi jazz', channel: 'tflowpix' },
     { id: 'YLL-LJLiMAk', title: 'Snowy Christmas Tree Window', note: '34 min Christmas jazz lo-fi', channel: 'tflowpix' },
     { id: 'oEH5w7FQkIs', title: 'Midnight Night Train Window', note: '34 min lo-fi loop', channel: 'tflowpix' },
     { id: 'zOfUQ1hjCfM', title: 'Rainy Hanok Study', note: '30 min lo-fi loop', channel: 'tflowpix' },
